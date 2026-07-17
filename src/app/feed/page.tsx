@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import PostCard from "@/components/PostCard";
 
 export default function FeedPage() {
-  const [posts, setPosts] = useState([]);
+  const [posts, setPosts] = useState<any[]>([]);
   const [page, setPage] = useState(1);
 
   useEffect(() => {

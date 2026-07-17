@@ -1,9 +1,7 @@
 import ImageKit from "@imagekit/nodejs";
 
 const imagekit = new ImageKit({
-  publicKey: process.env.NEXT_PUBLIC_IMAGEKIT_PUBLIC_KEY!,
   privateKey: process.env.IMAGEKIT_PRIVATE_KEY!,
-  urlEndpoint: process.env.NEXT_PUBLIC_IMAGEKIT_URL_ENDPOINT!,
 });
 
 export async function uploadImage(
@@ -11,12 +9,14 @@ export async function uploadImage(
   fileName: string,
   folder: string = "/posts"
 ) {
-  const result = await imagekit.upload({ file, fileName, folder });
+  const result = await imagekit.files.upload({ file, fileName, folder });
   return result.url;
 }
 
 export function getImageUrl(path: string, transforms?: object) {
-  return imagekit.url({ path, transformation: [transforms || {}] });
+  const urlEndpoint = process.env.NEXT_PUBLIC_IMAGEKIT_URL_ENDPOINT!;
+  const url = new URL(path, urlEndpoint);
+  return url.toString();
 }
 
 export default imagekit;
