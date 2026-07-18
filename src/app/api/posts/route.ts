@@ -14,7 +14,13 @@ export async function GET(req: NextRequest) {
     .limit(limit)
     .populate("userId", "username avatar");
 
-  return NextResponse.json({ posts });
+  const normalized = posts.map((p: any) => {
+    const obj = p.toObject();
+    obj.user = obj.userId;
+    return obj;
+  });
+
+  return NextResponse.json({ posts: normalized });
 }
 
 export async function POST(req: NextRequest) {
