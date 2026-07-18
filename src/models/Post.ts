@@ -9,6 +9,11 @@ const PostSchema = new Schema({
   hashtags: [String],
   location: String,
   isArchived: { type: Boolean, default: false },
+  comments: [{
+    username: String,
+    text: String,
+    createdAt: { type: Date, default: Date.now },
+  }],
 }, { timestamps: true });
 
 PostSchema.index({ userId: 1, createdAt: -1 });
