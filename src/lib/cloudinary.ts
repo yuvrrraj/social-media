@@ -6,12 +6,20 @@ cloudinary.config({
   api_secret: process.env.CLOUDINARY_API_SECRET,
 });
 
+export async function uploadMedia(file: string, folder: string, resourceType: "image" | "video" | "auto" = "auto") {
+  const result = await cloudinary.uploader.upload(file, {
+    resource_type: resourceType,
+    folder,
+    upload_preset: "social_media",
+  });
+  return result.secure_url;
+}
+
 export async function uploadVideo(filePath: string, folder: string) {
   const result = await cloudinary.uploader.upload(filePath, {
     resource_type: "video",
     folder,
-    eager: [{ streaming_profile: "full_hd", format: "m3u8" }],
-    eager_async: true,
+    upload_preset: "social_media",
   });
   return {
     url: result.secure_url,

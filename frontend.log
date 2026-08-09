@@ -1,0 +1,75 @@
+
+> app@0.1.0 dev
+> next dev
+
+   ▲ Next.js 15.5.20
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.1.7:3000
+   - Environments: .env.local
+
+ ✓ Starting...
+ ✓ Ready in 1520ms
+ ○ Compiling / ...
+ ✓ Compiled / in 2.9s (761 modules)
+ GET / 307 in 3257ms
+ GET / 307 in 86ms
+ ○ Compiling /feed ...
+ ✓ Compiled /feed in 563ms (758 modules)
+ GET /feed 200 in 743ms
+ ✓ Compiled /api/posts in 250ms (496 modules)
+ ✓ Compiled in 108ms (265 modules)
+MongoParseError: Invalid scheme, expected connection string to start with "mongodb://" or "mongodb+srv://"
+    at connectDB (src/lib/mongodb.ts:14:22)
+    at GET (src/app/api/reels/route.ts:8:18)
+  12 |   if (cached.conn) return cached.conn;
+  13 |   if (!cached.promise) {
+> 14 |     cached.promise = mongoose.connect(MONGODB_URI, {
+     |                      ^
+  15 |       dbName: "socialmedia",
+  16 |       serverSelectionTimeoutMS: 5000,
+  17 |       socketTimeoutMS: 10000,
+ GET /api/reels 500 in 989ms
+ GET /api/stories 500 in 1001ms
+ GET /api/posts?page=1&limit=10 500 in 1009ms
+ GET /favicon.ico 200 in 1031ms
+ ○ Compiling /messages ...
+ ✓ Compiled /messages in 595ms (898 modules)
+ GET /messages 200 in 894ms
+ ✓ Compiled /api/messaging/conversations in 199ms (900 modules)
+ GET /api/messaging/conversations 401 in 253ms
+ ✓ Compiled in 298ms (322 modules)
+ GET /feed 200 in 93ms
+ ✓ Compiled in 152ms (322 modules)
+ GET /feed 200 in 31ms
+ ✓ Compiled in 260ms (322 modules)
+ ✓ Compiled in 493ms (789 modules)
+ ✓ Compiled in 322ms (322 modules)
+ ✓ Compiled in 183ms (322 modules)
+ ✓ Compiled in 192ms (322 modules)
+ ✓ Compiled in 290ms (322 modules)
+ ✓ Compiled in 167ms (322 modules)
+ ✓ Compiled in 207ms (322 modules)
+ ✓ Compiled in 190ms (322 modules)
+ ✓ Compiled in 205ms (322 modules)
+ ✓ Compiled in 102ms (322 modules)
+ ✓ Compiled in 84ms (322 modules)
+ ✓ Compiled in 63ms (322 modules)
+ ✓ Compiled in 202ms (322 modules)
+ ✓ Compiled in 430ms (322 modules)
+ ✓ Compiled in 235ms (322 modules)
+ ✓ Compiled in 103ms (322 modules)
+ ✓ Compiled in 127ms (322 modules)
+ ✓ Compiled in 153ms (322 modules)
+ ✓ Compiled in 78ms (322 modules)
+ ✓ Compiled in 85ms (322 modules)
+ ✓ Compiled in 275ms (322 modules)
+ ✓ Compiled in 132ms (322 modules)
+ ✓ Compiled in 84ms (322 modules)
+ ✓ Compiled in 158ms (322 modules)
+ ✓ Compiled in 123ms (322 modules)
+ ✓ Compiled in 119ms (322 modules)
+ ✓ Compiled in 77ms (322 modules)
+ ✓ Compiled in 175ms (322 modules)
+ ✓ Compiled in 159ms (322 modules)
+ ✓ Compiled in 73ms (322 modules)
+ ✓ Compiled in 134ms (322 modules)

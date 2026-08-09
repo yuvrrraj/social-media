@@ -10,13 +10,7 @@ export async function uploadImage(
   folder: string = "/posts"
 ) {
   const result = await imagekit.files.upload({ file, fileName, folder });
-  return result.url;
-}
-
-export function getImageUrl(path: string, transforms?: object) {
-  const urlEndpoint = process.env.NEXT_PUBLIC_IMAGEKIT_URL_ENDPOINT!;
-  const url = new URL(path, urlEndpoint);
-  return url.toString();
+  return result.url || "";
 }
 
 export default imagekit;

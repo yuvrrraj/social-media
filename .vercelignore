@@ -1,0 +1,6 @@
+# Vercel ignore file - exclude server directory from build
+server/
+server/**
+*.log
+.DS_Store
+*.tsbuildinfo

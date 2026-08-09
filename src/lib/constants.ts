@@ -1,0 +1,1 @@
+export const DEFAULT_AVATAR = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128' viewBox='0 0 128 128'%3E%3Ccircle cx='64' cy='64' r='64' fill='%2327272a'/%3E%3Ccircle cx='64' cy='50' r='24' fill='%2352525b'/%3E%3Cellipse cx='64' cy='110' rx='40' ry='28' fill='%2352525b'/%3E%3C/svg%3E";
